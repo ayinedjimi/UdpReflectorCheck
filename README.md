@@ -172,6 +172,14 @@ MIT License - Copyright (c) 2025 Ayi NEDJIMI
 **Clause de non-responsabilité**: L'auteur décline toute responsabilité en cas d'utilisation malveillante ou illégale de cet outil.
 
 
+- --
+
+<div align="center">
+
+**⭐ Si ce projet vous plaît, n'oubliez pas de lui donner une étoile ! ⭐**
+
+</div>
+
 ---
 
 <div align="center">
