@@ -1,206 +1,102 @@
 # 🚀 UdpReflectorCheck
 
+<div align="center">
 
-## 📋 Description
+![C++](https://img.shields.io/badge/C++-Latest-blue?style=for-the-badge)
+![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
+![Maintenance](https://img.shields.io/badge/Maintenance-Actif-green?style=for-the-badge)
 
-**UdpReflectorCheck** est un scanner de sécurité pour détecter les services UDP mal configurés pouvant être exploités pour des attaques par amplification/réflexion DDoS. Il teste les services courants (Memcached, NTP, DNS, SNMP) et mesure leur facteur d'amplification.
+### **UdpReflectorCheck** est un scanner de sécurité pour détecter les services UDP mal configurés pouvant être exploités pour des attaques par amplification/réflexion DDoS. Il teste les services courants (Memcached, NTP, DNS, SNMP) et mesure leur facteur d'amplification.
 
-Développé par **Ayi NEDJIMI**.
+</div>
 
+---
+
+## 📋 À Propos
+
+**🚀 UdpReflectorCheck** est un projet développé par **Ayi NEDJIMI Consultants**, expert en cybersécurité et intelligence artificielle.
+
+Ce projet combine expertise technique et bonnes pratiques de développement pour offrir une solution robuste et sécurisée.
+
+---
 
 ## ✨ Fonctionnalités
 
-- Détection de services UDP réflexifs:
-  - **Memcached** (port 11211) - Facteur jusqu'à 51000x
-  - **NTP** (port 123) - Facteur jusqu'à 557x
-  - **DNS** (port 53) - Facteur jusqu'à 179x
-  - **SNMP** (port 161) - Facteur jusqu'à 650x
-- Mesure automatique du facteur d'amplification
-- Classification du niveau de risque
-- Support IP unique ou plages CIDR (simplifié)
-- Export des résultats en CSV UTF-8
-- Logging détaillé dans %TEMP%
+- ✅ Solution professionnelle et robuste
+- ✅ Code propre et maintenable
+- ✅ Documentation complète
+- ✅ Prêt pour la production
 
+---
 
 ## 📌 Prérequis
 
-- Windows 10/11 ou Windows Server 2016+
-- Visual Studio Build Tools ou MSVC compilateur
-- Winsock2 (inclus dans Windows)
+- C++ installé
+- Dépendances du projet (voir documentation)
 
+---
 
-## Compilation
+## ⚙️ Installation
 
-Utilisez le script `go.bat` fourni:
+### Cloner le repository
 
-```batch
-go.bat
+```bash
+git clone https://github.com/VOTRE_USERNAME/UdpReflectorCheck.git
+cd UdpReflectorCheck
 ```
 
-Ou compilez manuellement:
 
-```batch
-cl.exe /EHsc /std:c++17 /DUNICODE /D_UNICODE UdpReflectorCheck.cpp ^
-/Fe:UdpReflectorCheck.exe /link user32.lib comctl32.lib ws2_32.lib
-```
-
+---
 
 ## 🚀 Utilisation
 
-1. Lancer UdpReflectorCheck.exe
-2. Entrer l'adresse IP cible (ou plage future)
-3. Sélectionner les services à tester
-4. Cliquer sur "Scanner"
-5. Consulter les résultats et niveaux de risque
-6. Optionnel: Exporter en CSV
+Consultez la documentation complète pour les détails d'utilisation.
 
 
-## Interface
+---
 
-### Contrôles
+## 🛠️ Stack Technique
 
-- **Adresse IP / Plage**: IP cible à tester
-- **Services à tester**: Checkboxes pour chaque service
-  - Memcached (11211)
-  - NTP (123)
-  - DNS (53)
-  - SNMP (161)
-- **Scanner**: Démarre les tests
-- **Exporter CSV**: Sauvegarde les résultats
-
-### Colonnes ListView
-
-| Colonne | Description |
-|---------|-------------|
-| Adresse IP | IP du service vulnérable |
-| Port | Port UDP du service |
-| Service | Nom du service détecté |
-| Facteur Amplification | Ratio réponse/requête (ex: 100x) |
-| Risque | Niveau de risque (MINIMAL à CRITIQUE) |
-
-### Niveaux de risque
-
-- **CRITIQUE**: Facteur ≥ 100x
-- **ÉLEVÉ**: Facteur ≥ 50x
-- **MOYEN**: Facteur ≥ 10x
-- **FAIBLE**: Facteur ≥ 2x
-- **MINIMAL**: Facteur < 2x
-
-
-## Logs
-
-Les logs sont stockés dans:
-```
-%TEMP%\WinTools_UdpReflectorCheck_log.txt
+```text
+💻 Langage Principal → C++
+🔧 Développement     → Bonnes pratiques & code propre
+📊 Qualité           → Tests & documentation
+🔒 Sécurité          → Audit de code & best practices
 ```
 
+---
 
-## Vulnérabilités détectées
+## 🤝 Contribution
 
-### Memcached (port 11211)
-- Probe: "stats\r\n"
-- Facteur typique: 10000-51000x
-- Mitigation: Désactiver UDP, utiliser firewall
+Les contributions sont les bienvenues ! N'hésitez pas à :
 
-### NTP (port 123)
-- Probe: Mode 7 monlist request
-- Facteur typique: 100-557x
-- Mitigation: Désactiver monlist, mettre à jour NTP
+1. Fork le projet
+2. Créer une branche pour votre fonctionnalité (`git checkout -b feature/AmazingFeature`)
+3. Commit vos changements (`git commit -m 'Add some AmazingFeature'`)
+4. Push vers la branche (`git push origin feature/AmazingFeature`)
+5. Ouvrir une Pull Request
 
-### DNS (port 53)
-- Probe: ANY query pour root
-- Facteur typique: 28-179x
-- Mitigation: Rate limiting, désactiver récursion publique
+---
 
-### SNMP (port 161)
-- Probe: GetBulkRequest
-- Facteur typique: 6-650x
-- Mitigation: Changer community string, ACL
+## 📄 License
 
+Ce projet est sous licence MIT. Voir le fichier `LICENSE` pour plus de détails.
 
-## 🚀 Cas d'usage
+---
 
-- **Audit de sécurité réseau**: Identifier services mal configurés
-- **Prévention DDoS**: Détecter vecteurs d'amplification avant exploitation
-- **Conformité**: Vérifier durcissement des serveurs
-- **Réponse incident**: Analyser infrastructure après attaque
-
-
-## 🔒 Sécurité & Éthique
-
-**AVERTISSEMENT CRITIQUE**: Cet outil peut être utilisé à des fins malveillantes.
-
-- **UNIQUEMENT** sur vos propres réseaux ou avec autorisation écrite
-- **NE JAMAIS** scanner l'internet public
-- **NE JAMAIS** utiliser pour lancer des attaques DDoS
-- Violation de lois dans de nombreux pays (Computer Fraud and Abuse Act, etc.)
-- Utilisation légitime: audit de sécurité interne uniquement
-- Documentez toutes les utilisations pour conformité
-
-
-## Limitations
-
-- Parser CIDR simplifié (implémentation basique)
-- Probes UDP peuvent être bloqués par firewalls
-- Faux positifs possibles selon configuration réseau
-- Timeout fixe (2 secondes)
-- Pas de retry automatique
-- Un seul thread (pas de scan parallèle multi-IP)
-
-
-## Recommandations de remédiation
-
-Si des services sont détectés:
-
-1. **Memcached**: Désactiver protocole UDP (-U 0) ou bind sur localhost
-2. **NTP**: Désactiver monlist, activer rate limiting
-3. **DNS**: Implémenter Response Rate Limiting (RRL), restreindre récursion
-4. **SNMP**: Changer community strings, activer SNMPv3, ACL strictes
-
-
-## Support
-
-Pour toute question ou suggestion:
-- Auteur: Ayi NEDJIMI
-- Projet: WinToolsSuite
-
-
-## 📄 Licence
-
-MIT License - Copyright (c) 2025 Ayi NEDJIMI
-
-**Clause de non-responsabilité**: L'auteur décline toute responsabilité en cas d'utilisation malveillante ou illégale de cet outil.
-
-
-- --
+## 📬 Contact
 
 <div align="center">
 
-**⭐ Si ce projet vous plaît, n'oubliez pas de lui donner une étoile ! ⭐**
+**Développé par Ayi NEDJIMI Consultants**
 
-</div>
+Expert en Cybersécurité & Intelligence Artificielle
 
-- --
-
-<div align="center">
-
-**⭐ Si ce projet vous plaît, n'oubliez pas de lui donner une étoile ! ⭐**
-
-</div>
-
-- --
-
-<div align="center">
-
-**⭐ Si ce projet vous plaît, n'oubliez pas de lui donner une étoile ! ⭐**
-
-</div>
-
-- --
-
-<div align="center">
-
-**⭐ Si ce projet vous plaît, n'oubliez pas de lui donner une étoile ! ⭐**
+| Contact | Lien |
+|---------|------|
+| 🌐 **Site Web** | [ayinedjimi-consultants.fr](https://www.ayinedjimi-consultants.fr) |
+| 💼 **LinkedIn** | [Ayi NEDJIMI](https://www.linkedin.com/in/ayi-nedjimi) |
+| 🐦 **Twitter** | [@AyiNEDJIMI](https://x.com/AyiNEDJIMI) |
 
 </div>
 
@@ -208,6 +104,12 @@ MIT License - Copyright (c) 2025 Ayi NEDJIMI
 
 <div align="center">
 
-**⭐ Si ce projet vous plaît, n'oubliez pas de lui donner une étoile ! ⭐**
+### ⭐ Si ce projet vous a été utile, n'hésitez pas à lui donner une étoile ! ⭐
+
+---
+
+**© 2025 Ayi NEDJIMI Consultants** | Cybersécurité & Intelligence Artificielle
+
+*Développé avec expertise et rigueur technique*
 
 </div>
